@@ -1,0 +1,16 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {inspectChannel} from './index.mjs';
+const sample=()=>Array.from({length:12},(_,i)=>({t:i*.3,angle:50+i*3}));
+test('12 valid samples and trimmed range',()=>{const r=inspectChannel(sample()); assert.equal(r.count,12); assert.equal(r.spanDegrees,27)});
+test('one outlier on either side is trimmed',()=>{const x=sample();x[0].angle=0;x[11].angle=180;assert.equal(inspectChannel(x).spanDegrees,27)});
+test('up to four dispersed missing values permitted',()=>{const x=sample();for(const i of [1,4,7,10])x[i].angle=null;assert.equal(inspectChannel(x).count,8)});
+test('five missing values rejected',()=>{const x=sample();for(const i of [1,3,5,7,9])x[i].angle=null;assert.equal(inspectChannel(x),null)});
+test('large gap rejected',()=>{const x=sample();for(const i of [4,5,6,7])x[i].angle=null;assert.equal(inspectChannel(x),null)});
+test('duration below 1 second rejected',()=>{const x=sample().map((v,i)=>({...v,t:i*.05}));assert.equal(inspectChannel(x),null)});
+test('nonmonotonic timestamp rejected',()=>{const x=sample();x[4].t=x[3].t;assert.equal(inspectChannel(x),null)});
+test('invalid angles rejected',()=>{for(const a of [-1,181,NaN,Infinity,undefined,'60']){const x=sample();x[4].angle=a;assert.equal(inspectChannel(x),null)}});
+test('identity and arbitrary extra fields rejected',()=>{const x=sample();x[0].athleteId='synthetic-id';assert.equal(inspectChannel(x),null)});
+test('wrong sample count rejected',()=>{assert.equal(inspectChannel(sample().slice(0,11)),null)});
+test('malformed input rejected',()=>{assert.equal(inspectChannel(null),null);const x=sample();x[0]=null;assert.equal(inspectChannel(x),null)});
+test('output times relative to clip',()=>{const x=sample().map(v=>({...v,t:v.t+100}));const r=inspectChannel(x);assert.ok(r.low.timeSeconds<1);assert.ok(r.high.timeSeconds<4)});
