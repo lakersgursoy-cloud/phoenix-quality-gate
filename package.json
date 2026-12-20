@@ -1,1 +1,16 @@
-{"name":"phoenix-quality-gate","version":"0.1.0","description":"A conservative quality gate for sampled swimming-angle observations","type":"module","exports":"./index.mjs","scripts":{"test":"node --test"},"license":"MIT","engines":{"node":">=18"},"private":true}
+{
+  "name": "phoenix-quality-gate",
+  "version": "0.1.1",
+  "description": "A conservative quality gate for sampled swimming-angle observations",
+  "type": "module",
+  "exports": "./index.mjs",
+  "scripts": {
+    "test": "node --test",
+    "demo": "node synthetic.mjs"
+  },
+  "license": "MIT",
+  "engines": {
+    "node": ">=22"
+  },
+  "private": true
+}

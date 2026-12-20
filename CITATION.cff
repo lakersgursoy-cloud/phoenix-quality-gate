@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it using this metadata."
+title: "Phoenix Quality Gate"
+type: software
+authors:
+  - family-names: Gürsoy
+    given-names: Yiğit
+    affiliation: Çukurambar Spor Kulübü
+version: 0.1.1
+date-released: 2026-12-20
+license: MIT
+keywords:
+  - swimming
+  - data-quality
+  - temporal-coverage
+  - biomechanics
+repository-code: https://github.com/lakersgursoy-cloud/phoenix-quality-gate
